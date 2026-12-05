@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BobiForge apps</title>
+<meta name="description" content="Pomodoro Timer, PlanIt and Alchemy Lab: free Android apps by BobiForge on Google Play.">
+<link rel="icon" href="icons/alchemy-lab.png">
+<style>
+  :root { color-scheme: light dark; --bg: #f6f5f2; --card: #fff; --text: #1d1d1f; --muted: #5f6368; --line: #e4e2dc; --accent: #1a73e8; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #121212; --card: #1e1e1e; --text: #f1f1f1; --muted: #a8a8a8; --line: #2e2e2e; --accent: #8ab4f8; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 40px 20px 32px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .lead { color: var(--muted); margin: 0 0 28px; }
+  .app { display: grid; grid-template-columns: 72px 1fr; gap: 6px 16px; align-items: center; background: var(--card);
+         border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+  .app img { width: 72px; height: 72px; border-radius: 16px; grid-row: span 2; }
+  .app h2 { font-size: 1.05rem; margin: 0; }
+  .app p { margin: 0; color: var(--muted); font-size: .92rem; }
+  .app a { grid-column: 1 / -1; display: block; text-align: center; margin-top: 10px; padding: 12px; border-radius: 12px;
+           background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
+  @media (prefers-color-scheme: dark) { .app a { color: #0b1a33; } }
+  .app a:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  footer { color: var(--muted); font-size: .8rem; text-align: center; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BobiForge</h1>
+  <p class="lead" data-en="Free Android apps. Tap to open them on Google Play." data-pl="Darmowe aplikacje na Androida. Dotknij, aby otworzyć w Google Play.">Free Android apps. Tap to open them on Google Play.</p>
+
+  <section class="app">
+    <img src="icons/pomodoro.png" alt="">
+    <h2>Pomodoro Timer: Focus &amp; Study</h2>
+    <p data-en="25 minutes of focus, then a break. Stats and achievements." data-pl="25 minut skupienia, potem przerwa. Statystyki i osiągnięcia.">25 minutes of focus, then a break. Stats and achievements.</p>
+    <a data-package="com.bobiforge.bobiforge_pomodoro" href="https://play.google.com/store/apps/details?id=com.bobiforge.bobiforge_pomodoro" data-en="Get it on Google Play" data-pl="Pobierz z Google Play">Get it on Google Play</a>
+  </section>
+
+  <section class="app">
+    <img src="icons/planit.png" alt="">
+    <h2>PlanIt: To-Do List &amp; Planner</h2>
+    <p data-en="Tasks, calendar and a weekly plan in one place." data-pl="Zadania, kalendarz i plan tygodnia w jednym miejscu.">Tasks, calendar and a weekly plan in one place.</p>
+    <a data-package="com.bobiforge.bobiforge_planit" href="https://play.google.com/store/apps/details?id=com.bobiforge.bobiforge_planit" data-en="Get it on Google Play" data-pl="Pobierz z Google Play">Get it on Google Play</a>
+  </section>
+
+  <section class="app">
+    <img src="icons/alchemy-lab.png" alt="">
+    <h2>Alchemy Lab: Color Sort Puzzle</h2>
+    <p data-en="Pour, sort, solve. A new level every day." data-pl="Przelewaj, sortuj, rozwiązuj. Nowy poziom każdego dnia.">Pour, sort, solve. A new level every day.</p>
+    <a data-package="com.bobiforge.bobiforge_alchemy_lab" href="https://play.google.com/store/apps/details?id=com.bobiforge.bobiforge_alchemy_lab" data-en="Get it on Google Play" data-pl="Pobierz z Google Play">Get it on Google Play</a>
+  </section>
+
+  <footer>© BobiForge</footer>
+</main>
+<script>
+  // ?src=youtube|instagram|tiktok tags the Play install with where the visitor came from.
+  const SOURCES = ["youtube", "instagram", "tiktok"];
+  const src = new URLSearchParams(location.search).get("src");
+  const lang = (navigator.language || "").toLowerCase().startsWith("pl") ? "pl" : "en";
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-" + lang + "]").forEach((el) => { el.textContent = el.dataset[lang]; });
+  document.querySelectorAll("a[data-package]").forEach((a) => {
+    const url = new URL(a.href);
+    url.searchParams.set("hl", lang);
+    if (SOURCES.includes(src)) {
+      url.searchParams.set("referrer", `utm_source=${src}&utm_medium=profile&utm_campaign=links_page`);
+    }
+    a.href = url.toString();
+  });
+</script>
+</body>
+</html>
