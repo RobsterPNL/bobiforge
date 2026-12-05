@@ -35,19 +35,19 @@
 
   /* ---------- hero ---------- */
   .hero { position: relative; isolation: isolate; overflow: hidden; color: #fff; text-align: center;
-          padding: 64px 20px 56px; border-radius: 0 0 32px 32px;
+          padding: 44px 20px 26px; border-radius: 0 0 28px 28px;
           background: radial-gradient(ellipse at 50% 38%, #12559f 0%, rgba(18, 85, 159, 0) 62%), linear-gradient(170deg, var(--hero-2), var(--hero-1)); }
   .hero::before, .hero::after { content: ""; position: absolute; top: -6%; bottom: -6%; width: auto; aspect-ratio: 460 / 760; z-index: -1; opacity: .95;
           background: url(img/gear.webp) center / 100% 100% no-repeat;
           -webkit-mask-image: linear-gradient(to right, #000 50%, transparent); mask-image: linear-gradient(to right, #000 50%, transparent); }
   .hero::before { left: -6%; }
   .hero::after { right: -6%; transform: scaleX(-1); }
-  @media (min-width: 960px) { .hero { padding: 84px 20px 76px; } }
-  .badge { display: block; width: 116px; height: auto; margin: 0 auto 14px; filter: drop-shadow(0 8px 22px rgba(0, 0, 0, .5)); }
-  .hero h1 { margin: 0; font-size: 2.1rem; line-height: 1.1; letter-spacing: .02em; font-weight: 800; }
-  .tagline { margin: 10px auto 0; max-width: 28em; font-size: 1.05rem; color: #dce8ff; }
+  @media (min-width: 960px) { .hero { padding: 48px 20px 40px; } }
+  .badge { display: block; width: 76px; height: auto; margin: 0 auto 8px; filter: drop-shadow(0 8px 22px rgba(0, 0, 0, .5)); }
+  .hero h1 { margin: 0; font-size: 1.75rem; line-height: 1.1; letter-spacing: .02em; font-weight: 800; }
+  .tagline { margin: 6px auto 0; max-width: 28em; font-size: 1rem; color: #dce8ff; }
   .tagline strong { color: #ffd9a0; font-weight: 700; }
-  .hint { margin: 6px 0 0; font-size: .95rem; color: #bcd0f2; }
+  .hint { margin: 2px 0 0; font-size: .88rem; color: #bcd0f2; }
 
   .lang { position: absolute; top: 14px; right: 14px; display: inline-flex; padding: 3px; border-radius: 999px;
           background: rgba(3, 20, 48, .55); border: 1px solid rgba(255, 255, 255, .28); backdrop-filter: blur(4px); }
@@ -110,7 +110,7 @@
     @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
   }
   @media (prefers-reduced-motion: reduce) { .cta { transition: none; } .cta:hover { transform: none; } }
-  @media (max-width: 360px) { .hero h1 { font-size: 1.8rem; } .app { padding: 18px; } .cta { font-size: .95rem; padding: 14px 10px; gap: 8px; } }
+  @media (max-width: 360px) { .hero h1 { font-size: 1.6rem; } .app { padding: 18px; } .cta { font-size: .95rem; padding: 14px 10px; gap: 8px; } }
 </style>
 <noscript><style>.shots { display: none; }</style></noscript>
 </head>
@@ -120,7 +120,7 @@
     <a href="?lang=en" data-lang="en" lang="en" hreflang="en" aria-label="English" aria-current="true">EN</a>
     <a href="?lang=pl" data-lang="pl" lang="pl" hreflang="pl" aria-label="Polski">PL</a>
   </nav>
-  <img class="badge" src="img/bobiforge.webp" width="116" height="118" alt="BobiForge" data-alt-en="BobiForge logo" data-alt-pl="Logo BobiForge">
+  <img class="badge" src="img/bobiforge.webp" width="76" height="77" alt="BobiForge" data-alt-en="BobiForge logo" data-alt-pl="Logo BobiForge">
   <h1>BobiForge</h1>
   <p class="tagline" data-en="Free Android apps, forged with care." data-pl="Darmowe aplikacje na Androida, wykute z pasją.">Free Android apps, forged with care.</p>
   <p class="hint" data-en="Tap an app to open it on Google Play." data-pl="Dotknij aplikacji, aby otworzyć ją w Google Play.">Tap an app to open it on Google Play.</p>
